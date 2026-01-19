@@ -1,0 +1,109 @@
+﻿@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model string
+@{
+    ViewData["Title"] = "AI Advisor";
+}
+
+<div class="ai-chat-container">
+
+    <div class="chat-header text-center mb-4">
+        <div class="d-flex align-items-center justify-content-center">
+            <i class="bx bx-bot fs-1 text-primary me-2"></i>
+            <h1 class="display-5 fw-bold text-gradient">AI Advisor</h1>
+        </div>
+        <p class="text-muted lead">Get instant answers to your questions</p>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+    
+      
+        <div class="chat-input p-4 bg-light">
+                <div id="loadingSpinner" class="text-center mt-3 d-none">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <div class="mt-2 text-muted">Generating response...</div>
+                </div>
+
+            <form method="post" class="input-group">
+                <span class="input-group-text bg-white border-end-0">
+                    <i class="bx bx-message-dots text-primary"></i>
+                </span>
+                <input 
+                    type="text" 
+                    class="form-control form-control-lg border-start-0 ps-0" 
+                    id="userInput" 
+                    name="userInput" 
+                    placeholder="Type your question here..." 
+                    required 
+                    autocomplete="off"
+                />
+                <button type="submit" class="btn btn-primary btn-lg px-4 d-flex align-items-center">
+                    <span>Ask</span>
+                    <i class="bx bx-send ms-2"></i>
+                </button>
+            </form>
+        </div>
+
+            <div class="chat-history p-4" id="chatHistory">
+                <div class="chat-message user-message mb-3">
+                   
+                </div>
+                <div class="chat-message ai-message">
+                    <div class="d-flex align-items-start">
+                        <div class="avatar-container me-3">
+                            <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center">
+                                <i class="bx bx-bot"></i>
+                            </div>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-bubble p-3 rounded-4 bg-primary bg-opacity-10">
+                                <p class="mb-0">@Html.Raw(ViewBag.Response)</p>
+                            </div>
+                            <div class="message-time small text-muted mt-1">AI Advisor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        
+     
+    </div>
+
+   
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+           $('#userInput').focus();
+            
+         var chatHistory = document.getElementById('chatHistory');
+            if (chatHistory) {
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }
+            $('button[type="submit"]').hover(
+                function() { $(this).find('.bx-send').addClass('bx-tada'); },
+                function() { $(this).find('.bx-send').removeClass('bx-tada'); }
+            );
+        });
+        $(document).ready(function () {
+            $('#userInput').focus();
+
+            var chatHistory = document.getElementById('chatHistory');
+            if (chatHistory) {
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }
+
+            $('button[type="submit"]').hover(
+                function () { $(this).find('.bx-send').addClass('bx-tada'); },
+                function () { $(this).find('.bx-send').removeClass('bx-tada'); }
+            );
+
+            // Show loader on form submit
+            $('form').on('submit', function () {
+                $('#loadingSpinner').removeClass('d-none');
+            });
+        });
+    </script>
+}
